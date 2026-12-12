@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSV AI - Personal AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body data-theme="dark">
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div>
+                <h2>TSV AI</h2>
+                <span>Personal AI Assistant</span>
+            </div>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <span>＋</span> New chat
+        </button>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <button class="nav-item active" id="chatNav">
+            <span>◈</span> AI Chat
+        </button>
+
+        <button class="nav-item" id="agentNav">
+            <span>✧</span> AI Agent
+        </button>
+
+        <button class="nav-item" id="historyNav">
+            <span>◷</span> Chat History
+        </button>
+
+        <div class="sidebar-label tools-label">YOUR AI TOOLS</div>
+
+        <div class="tool-item"><span>⌕</span> Web Research</div>
+        <div class="tool-item"><span>⌘</span> Coding Assistant</div>
+        <div class="tool-item"><span>▤</span> Writing Assistant</div>
+        <div class="tool-item"><span>▧</span> Study Assistant</div>
+
+        <div class="sidebar-bottom">
+            <div class="theme-card">
+                <div class="theme-heading">
+                    <span>Appearance</span>
+                    <span id="themeLabel">Dark</span>
+                </div>
+
+                <div class="theme-switch">
+                    <button class="theme-option active" id="darkThemeBtn">
+                        ☾ Dark
+                    </button>
+                    <button class="theme-option" id="lightThemeBtn">
+                        ☀ Light
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">T</div>
+                <div class="profile-info">
+                    <strong>TSV AI</strong>
+                    <span>Personal workspace</span>
+                </div>
+                <span class="profile-menu">•••</span>
+            </div>
+        </div>
+    </aside>
+
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <div>
+                <div class="mobile-brand">✦ TSV AI</div>
+                <div class="topbar-subtitle" id="topbarSubtitle">
+                    Your intelligent workspace
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                <span class="status-text">AI Workspace</span>
+            </div>
+        </header>
+
+
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-section" id="welcomeSection">
+
+                <div class="orb-wrap">
+                    <div class="orb-ring ring-one"></div>
+                    <div class="orb-ring ring-two"></div>
+                    <div class="ai-orb">
+                        <span>✦</span>
+                    </div>
+                </div>
+
+                <div class="welcome-badge">
+                    <span class="status-dot"></span>
+                    YOUR PERSONAL AI
+                </div>
+
+                <h1>Think smarter.<br><span>Do more.</span></h1>
+
+                <p class="welcome-description">
+                    Ask anything. Explore ideas. Get things done.
+                    Your personal AI is ready to help.
+                </p>
+
+                <div class="suggestion-grid">
+                    <button class="suggestion-card" data-prompt="Teach me Python from beginner level with simple examples.">
+                        <span class="suggestion-icon purple">⌘</span>
+                        <strong>Learn something</strong>
+                        <small>Explain any topic step by step</small>
+                    </button>
+
+                    <button class="suggestion-card" data-prompt="Help me find suitable internships for a second-year CSE student.">
+                        <span class="suggestion-icon blue">⌕</span>
+                        <strong>Research online</strong>
+                        <small>Find useful information</small>
+                    </button>
+
+                    <button class="suggestion-card" data-prompt="Help me build a website project using HTML, CSS and JavaScript.">
+                        <span class="suggestion-icon pink">✧</span>
+                        <strong>Build a project</strong>
+                        <small>Plan and create something</small>
+                    </button>
+
+                    <button class="suggestion-card" data-prompt="Create a practical weekly study timetable for me.">
+                        <span class="suggestion-icon gold">▦</span>
+                        <strong>Plan my day</strong>
+                        <small>Organize tasks and goals</small>
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="messages" id="messages"></div>
+
+            <div class="agent-progress hidden" id="agentProgress">
+                <div class="progress-heading">
+                    <span class="progress-spinner"></span>
+                    <strong>TSV AI is working</strong>
+                </div>
+                <div id="progressSteps"></div>
+            </div>
+
+        </section>
+
+
+        <footer class="composer-area">
+
+            <div class="mode-switch">
+                <button class="mode-btn active" id="chatModeBtn">
+                    ◈ Chat
+                </button>
+                <button class="mode-btn" id="agentModeBtn">
+                    ✧ Agent
+                </button>
+                <span class="mode-hint" id="modeHint">
+                    Ask questions and explore ideas
+                </span>
+            </div>
+
+            <form class="composer" id="chatForm">
+                <textarea
+                    id="messageInput"
+                    rows="1"
+                    maxlength="4000"
+                    placeholder="Message TSV AI..."
+                    required
+                ></textarea>
+
+                <div class="composer-bottom">
+                    <span class="composer-note">
+                        <span>✦</span> Powered by Gemini
+                    </span>
+
+                    <button type="submit" class="send-btn" id="sendBtn">
+                        <span>↑</span>
+                    </button>
+                </div>
+            </form>
+
+            <p class="disclaimer">
+                TSV AI can make mistakes. Verify important information.
+                External actions require your permission.
+            </p>
+
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
