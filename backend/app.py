@@ -243,8 +243,10 @@ def get_request_message():
 # 5. GEMINI RESPONSE ENGINE
 # ============================================================
 
+
 def generate_gemini_response(prompt, history=None):
-        # TSV AI identity protection
+
+    # TSV AI identity protection
     identity_patterns = [
         r"\bwho are you\b",
         r"\bwhat are you\b",
@@ -270,14 +272,12 @@ def generate_gemini_response(prompt, history=None):
 
     if not gemini_client:
         raise RuntimeError(
-            "Gemini API is not configured. "
-            "Check backend/.env."
+            "AI service is not configured. Check backend/.env."
         )
 
     history = history or []
     conversation = []
 
-    # Preserve valid conversation history.
     for item in history[-10:]:
 
         if not isinstance(item, dict):
@@ -294,53 +294,88 @@ def generate_gemini_response(prompt, history=None):
         if not content:
             continue
 
-        if role not in (
-            "user",
-            "assistant",
-            "model"
+        if role not in ("user", "assistant", "model"):
+            continue
+
+        # Ignore old incorrect Gemini self-introductions.
+        if role in ("assistant", "model") and re.search(
+            r"\bI am Gemini\b|"
+            r"\bI'm Gemini\b|"
+            r"\bmy name is Gemini\b|"
+            r"\bI am a large language model built by Google\b",
+            content,
+            re.IGNORECASE
         ):
             continue
 
-        # Do not preserve old assistant identity mistakes.
-        if role in ("assistant", "model"):
-
-            if re.search(
-                r"\bI am Gemini\b|"
-                r"\bI'm Gemini\b|"
-                r"\bGoogle Gemini\b|"
-                r"\blarge language model built by Google\b",
-                content,
-                re.IGNORECASE
-            ):
-                continue
-
         gemini_role = (
-            "model"
-            if role in ("assistant", "model")
-            else "user"
+            "model" if role in ("assistant", "model") else "user"
         )
 
         conversation.append({
             "role": gemini_role,
-            "parts": [
-                {"text": content}
-            ]
+            "parts": [{"text": content}]
         })
 
-    # Current user message.
     conversation.append({
         "role": "user",
-        "parts": [
-            {"text": prompt}
-        ]
+        "parts": [{"text": prompt}]
     })
 
     response = gemini_client.models.generate_content(
-    model=GEMINI_MODEL,
-    contents=conversation,
-    config=types.GenerateContentConfig(
-        system_instruction="""
-You are TSV AI.
+        model=GEMINI_MODEL,
+        contents=conversation,
+        config=types.GenerateContentConfig(
+            system_instruction="""
+You are TSV AI, the personal AI assistant inside the TSV AI app.
+
+Your public identity is TSV AI, never Gemini.
+
+If asked who you are, say:
+"I'm TSV AI, your personal AI assistant. Think smarter. Do more."
+
+Do not introduce yourself as Gemini or as an AI created by Google.
+Gemini is only the underlying technology powering this application.
+
+If asked about the underlying technology, be transparent:
+"I'm TSV AI, powered by Google's Gemini technology."
+
+Be helpful, honest, and professional.
+Never claim to have completed actions that you have not performed.
+""",
+            temperature=0.7,
+        )
+    )
+
+    answer = getattr(response, "text", None)
+
+    if not answer:
+        raise RuntimeError("AI service returned an empty response.")
+
+    answer = answer.strip()
+
+    # Final identity-output protection.
+    # If the model introduces itself as Gemini, replace that response.
+    if re.match(
+        r"^(hello[!,.\s]*)?(i am|i'm|my name is)\s+"
+        r"(google\s+)?gemini\b",
+        answer,
+        re.IGNORECASE
+    ) or re.match(
+        r"^(i am|i'm)\s+a\s+large language model\s+"
+        r"(built|created)\s+by\s+google\b",
+        answer,
+        re.IGNORECASE
+    ):
+        return (
+            "Hello! I'm TSV AI, your personal AI assistant. 💜\n\n"
+            "I can help you with research, coding, writing, "
+            "learning, planning, problem-solving, and everyday tasks.\n\n"
+            "**Think smarter. Do more.**"
+        )
+
+    return answer
+"""You are TSV AI.
 
 Your identity is ALWAYS TSV AI, the personal AI assistant
 inside the TSV AI application.
@@ -2147,8 +2182,8 @@ if __name__ == "__main__":
     )
 
     app.run(
-        host="127.0.0.1",
-        port=5000,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
         debug=False,
         use_reloader=False,
         threaded=True
