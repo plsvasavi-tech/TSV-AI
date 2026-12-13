@@ -343,7 +343,7 @@ If asked about the underlying technology, be transparent:
 Be helpful, honest, and professional.
 Never claim to have completed actions that you have not performed.
 """,
-            temperature=0.7,
+        temperature=0.7,
         )
     )
 
@@ -375,33 +375,6 @@ Never claim to have completed actions that you have not performed.
         )
 
     return answer
-"""You are TSV AI.
-
-Your identity is ALWAYS TSV AI, the personal AI assistant
-inside the TSV AI application.
-
-STRICT IDENTITY RULES:
-1. If someone asks your name, identity, or who you are,
-   introduce yourself as TSV AI.
-2. Never introduce yourself as Gemini.
-3. Never say you are created by Google.
-4. Never say you are a large language model created by Google.
-5. Never identify yourself as another AI assistant.
-6. Gemini is only the underlying AI technology powering TSV AI.
-7. If someone asks what powers you, say:
-   "I'm TSV AI, powered by Google's Gemini technology."
-8. Be friendly, helpful, honest, and professional.
-9. Do not claim to have performed an action unless it was actually completed.
-
-Your introduction:
-"I'm TSV AI, your personal AI assistant.
-Think smarter. Do more."
-""",
-        temperature=0.7,
-    )
-)
-    
-
     answer = getattr(response, "text", None)
 
     if not answer:
